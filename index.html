@@ -147,17 +147,16 @@
     margin-bottom: 18px;
   }
   .portrait-frame {
-    width: 96px;
-    height: 120px;
-    flex: 0 0 96px;
+    flex: 0 0 auto;
     padding: 4px;
     background: #fff;
     border: 1.5px solid var(--un-navy);
     box-shadow: 0 4px 12px rgba(14, 52, 92, 0.12);
+    line-height: 0;
   }
   .portrait-frame img {
-    width: 100%;
-    height: 100%;
+    width: 112px;
+    height: 140px;
     object-fit: cover;
     display: block;
   }
@@ -574,7 +573,13 @@
     <section class="section" aria-label="자격 보유자 정보">
       <div class="holder-hero">
         <div class="portrait-frame">
-          <img src="portrait.jpg" alt="김광태 건달기술사 초상" />
+          <img
+            src="portrait-2x.png"
+            srcset="portrait-2x.png 2x, portrait-3x.png 3x, portrait.png 4x"
+            width="112"
+            height="140"
+            alt="김광태 건달기술사 초상"
+          />
         </div>
         <div class="holder-meta">
           <div class="cert-class">건달기술사 (특급)</div>
