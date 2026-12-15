@@ -245,29 +245,44 @@
   }
 
   .issuer-row {
-    margin-top: 16px;
+    margin-top: 20px;
+    padding: 8px 0 4px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+  }
+  .issuer-stamp-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-right: 56px;
   }
   .issuer-text {
     font-family: "Noto Serif KR", Georgia, serif;
-    font-size: 14px;
+    font-size: 14.5px;
+    font-weight: 600;
     color: var(--muted);
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
   }
   .issuer-name {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 700;
     color: var(--ink);
-    letter-spacing: 0.12em;
-    margin-left: 8px;
+    letter-spacing: 0.16em;
+    margin-left: 10px;
   }
-  .seal-svg {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
-    opacity: 0.9;
+  .seal-img {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 68px;
+    height: 68px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
   }
 
   /* 4. Full-Package RPG Status Window */
@@ -588,13 +603,10 @@
       </div>
 
       <div class="issuer-row">
-        <div class="issuer-text">국제건달협회 협회장<span class="issuer-name">양 영 선</span></div>
-        <svg class="seal-svg" viewBox="0 0 80 80" aria-label="국제건달협회 인정 인장">
-          <circle cx="40" cy="40" r="35" fill="none" stroke="#C82834" stroke-width="3.2"/>
-          <circle cx="40" cy="40" r="28" fill="none" stroke="#C82834" stroke-width="1.2"/>
-          <text x="40" y="37" text-anchor="middle" fill="#C82834" font-family="Noto Serif KR, serif" font-size="16" font-weight="900">인정</text>
-          <text x="40" y="53" text-anchor="middle" fill="#C82834" font-family="Noto Sans KR, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.8">VERIFIED</text>
-        </svg>
+        <div class="issuer-stamp-group">
+          <div class="issuer-text">국제건달협회 협회장<span class="issuer-name">양 영 선</span></div>
+          <img class="seal-img" src="seal.png" alt="국제건달협회장의인" />
+        </div>
       </div>
     </section>
 
