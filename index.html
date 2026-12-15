@@ -244,44 +244,89 @@
   }
 
   .issuer-row {
-    margin-top: 20px;
-    padding: 8px 0 4px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #F8FBFE 0%, #EEF5FB 100%);
+    border: 1px solid var(--rule);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 14px;
   }
-  .issuer-stamp-group {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    padding-right: 56px;
+  .issuer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .issuer-org {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--un-blue);
   }
   .issuer-text {
     font-family: "Noto Serif KR", Georgia, serif;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--muted);
-    letter-spacing: 0.04em;
-    position: relative;
-    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
   }
   .issuer-name {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--ink);
-    letter-spacing: 0.16em;
-    margin-left: 10px;
+    letter-spacing: 0.14em;
   }
-  .seal-img {
+  .issuer-sub {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .holo-seal-btn {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    flex: 0 0 78px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+    overflow: hidden;
+    filter: drop-shadow(0 5px 10px rgba(14, 52, 92, 0.22));
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  .holo-seal-btn:hover { transform: scale(1.04); }
+  .holo-seal-btn:active { transform: scale(0.97); }
+  .holo-seal-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .holo-sheen {
     position: absolute;
-    right: -6px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 68px;
-    height: 68px;
-    mix-blend-mode: multiply;
+    inset: -20%;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(255, 255, 255, 0.65) 48%,
+      rgba(165, 232, 255, 0.45) 53%,
+      rgba(255, 255, 255, 0) 64%
+    );
+    transform: translateX(-115%);
+    animation: foilSweep 4.8s ease-in-out infinite;
     pointer-events: none;
-    z-index: 2;
+  }
+  @keyframes foilSweep {
+    0%, 62% { transform: translateX(-115%); }
+    88%, 100% { transform: translateX(115%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holo-sheen { animation: none; display: none; }
   }
 
   /* 4. Full-Package RPG Status Window */
@@ -608,10 +653,54 @@
       </div>
 
       <div class="issuer-row">
-        <div class="issuer-stamp-group">
+        <div class="issuer-meta">
+          <div class="issuer-org">OFFICIAL ISSUING AUTHORITY</div>
           <div class="issuer-text">국제건달협회 협회장<span class="issuer-name">양 영 선</span></div>
-          <img class="seal-img" src="seal.png" alt="국제건달협회장의인" />
+          <div class="issuer-sub">DIGITAL FOIL SEAL · IGA-2027-KR</div>
         </div>
+        <button type="button" class="holo-seal-btn" id="holoSealBtn" aria-label="국제건달협회 디지털 홀로그램 공식 인증 씰">
+          <svg class="holo-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="foilOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6E2A8"/>
+                <stop offset="28%" stop-color="#D7A747"/>
+                <stop offset="52%" stop-color="#B9E4FA"/>
+                <stop offset="76%" stop-color="#E7C472"/>
+                <stop offset="100%" stop-color="#9A7223"/>
+              </linearGradient>
+              <linearGradient id="foilCore" x1="15%" y1="10%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#0E3B6B"/>
+                <stop offset="52%" stop-color="#006BB3"/>
+                <stop offset="100%" stop-color="#0A2748"/>
+              </linearGradient>
+              <linearGradient id="foilText" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF5D6"/>
+                <stop offset="50%" stop-color="#EED082"/>
+                <stop offset="100%" stop-color="#D5F1FF"/>
+              </linearGradient>
+              <path id="sealRingTop" d="M 25,60 A 35,35 0 0,1 95,60" />
+              <path id="sealRingBot" d="M 19,60 A 41,41 0 0,0 101,60" />
+            </defs>
+            <!-- 24-point precision fluted foil seal perimeter -->
+            <polygon fill="url(#foilOuter)" stroke="#8E671D" stroke-width="0.8" points="60,3 66,9 75,5 79,13 89,11 91,20 101,20 100,29 110,32 107,41 115,46 110,54 117,60 110,66 115,74 107,79 110,88 100,91 101,100 91,100 89,109 79,107 75,115 66,111 60,117 54,111 45,115 41,107 31,109 29,100 19,100 20,91 10,88 13,79 5,74 10,66 3,60 10,54 5,46 13,41 10,32 20,29 19,20 29,20 31,11 41,13 45,5 54,9"/>
+            <!-- Precision guilloche inner metallic bezel -->
+            <circle cx="60" cy="60" r="47" fill="url(#foilCore)" stroke="#F6E2A8" stroke-width="1.6"/>
+            <circle cx="60" cy="60" r="42.5" fill="none" stroke="#9BD4F6" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+            <circle cx="60" cy="60" r="29" fill="none" stroke="url(#foilOuter)" stroke-width="1.2"/>
+            <!-- Curved micro-typography -->
+            <text fill="#EAF6FF" font-size="7.2" font-weight="700" letter-spacing="1.45" font-family="Noto Sans KR, sans-serif">
+              <textPath href="#sealRingTop" startOffset="50%" text-anchor="middle">INTL GUNDAL ASSOC</textPath>
+            </text>
+            <text fill="#F5DDA0" font-size="6.8" font-weight="700" letter-spacing="1.5" font-family="JetBrains Mono, monospace">
+              <textPath href="#sealRingBot" startOffset="50%" text-anchor="middle">· VERIFIED 2027 ·</textPath>
+            </text>
+            <!-- Center check + 30Y공인 mark -->
+            <path d="M52 49.5 L57.4 55 L69 43.5" fill="none" stroke="url(#foilText)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="60" y="68.5" text-anchor="middle" fill="url(#foilText)" font-size="11.5" font-weight="800" letter-spacing="1" font-family="Noto Sans KR, sans-serif">공 인</text>
+            <text x="60" y="78" text-anchor="middle" fill="#BDE3FC" font-size="5.6" font-weight="700" letter-spacing="0.45" font-family="JetBrains Mono, monospace">30Y MASTER</text>
+          </svg>
+          <span class="holo-sheen" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
