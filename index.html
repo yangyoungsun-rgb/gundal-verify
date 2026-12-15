@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0072BC" />
+<meta name="robots" content="noindex, nofollow" />
+<title>국제건달협회 · 진위확인 완료 | 김광태 건달기술사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --un-blue: #0072BC;
+    --un-blue-dark: #005A96;
+    --un-navy: #0E345C;
+    --paper: #EDF4FA;
+    --surface: #FFFFFF;
+    --ink: #12263E;
+    --muted: #58728C;
+    --rule: #D6E4F0;
+    --verified: #0B7A4B;
+    --verified-bg: #E8F7F0;
+    --verified-border: #A7DFC4;
+    --gold: #C4932B;
+    --gold-soft: #FBF6E8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background: var(--surface);
+    box-shadow: 0 12px 40px rgba(14, 52, 92, 0.12);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. Official UN-style Top Header */
+  .topbar {
+    background: var(--un-blue);
+    color: #fff;
+    padding: 18px 20px 16px;
+    border-bottom: 4px solid var(--un-navy);
+    position: relative;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .emblem {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+  .org-ko {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .org-en {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: #CBE7FA;
+    margin-top: 2px;
+  }
+
+  /* 2. Live Verification Status Strip */
+  .verify-strip {
+    background: var(--verified-bg);
+    border-bottom: 1px solid var(--verified-border);
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .verify-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .verify-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--verified);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    animation: stampIn 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+  .verify-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #075936;
+    line-height: 1.2;
+  }
+  .verify-sub {
+    font-size: 11px;
+    color: #2B6D50;
+    margin-top: 2px;
+  }
+  .verify-no {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--un-navy);
+    background: #fff;
+    border: 1px solid var(--verified-border);
+    padding: 4px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* 3. Holder Identity & Official Certificate Details */
+  .section {
+    padding: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .holder-hero {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .portrait-frame {
+    width: 96px;
+    height: 120px;
+    flex: 0 0 96px;
+    padding: 4px;
+    background: #fff;
+    border: 1.5px solid var(--un-navy);
+    box-shadow: 0 4px 12px rgba(14, 52, 92, 0.12);
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .holder-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .cert-class {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--un-blue);
+    letter-spacing: -0.01em;
+  }
+  .holder-name {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    line-height: 1.22;
+    margin: 2px 0;
+  }
+  .holder-en {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .cert-badge-row {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .status-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #E8F3FB;
+    color: var(--un-navy);
+    border: 1px solid #C2DFF4;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .spec-table tr {
+    border-top: 1px solid var(--rule);
+  }
+  .spec-table tr:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-table th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 10px 8px 10px 0;
+    width: 78px;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .spec-table td {
+    padding: 10px 0;
+    color: var(--ink);
+    font-weight: 500;
+    word-break: keep-all;
+  }
+
+  .declaration {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-left: 3.5px solid var(--un-blue);
+    background: #F6FAFD;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #35506B;
+    word-break: keep-all;
+  }
+  .declaration strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .issuer-row {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .issuer-text {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .issuer-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.12em;
+    margin-left: 8px;
+  }
+  .seal-svg {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    opacity: 0.9;
+  }
+
+  /* 4. Full-Package RPG Status Window */
+  .rpg-section {
+    padding: 20px;
+    background: #F7FAFD;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rpg-head {
+    background: var(--un-navy);
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rpg-head-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .rpg-head-sub {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #A6CBE8;
+    margin-top: 2px;
+  }
+  .grade-badge {
+    text-align: center;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1.5px solid #E5C169;
+    background: rgba(229, 193, 105, 0.14);
+  }
+  .grade-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #F3D992;
+  }
+  .grade-val {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #FFF4D2;
+    line-height: 1.1;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 11px;
+  }
+  .stat-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  .stat-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .stat-en {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .stat-val {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+    height: 10px;
+  }
+  .seg {
+    border-radius: 2px;
+    background: #E4EDF5;
+    overflow: hidden;
+    position: relative;
+  }
+  .seg-fill {
+    height: 100%;
+    border-radius: 2px;
+    transform-origin: left;
+    animation: barGrow 0.7s ease-out both;
+  }
+
+  .passive-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--un-navy);
+    margin: 0 0 8px 0;
+    letter-spacing: 0.02em;
+  }
+  .passive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .passive-item {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .passive-tag {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--un-navy);
+    background: var(--gold-soft);
+    border: 1px solid #E3C47A;
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .passive-desc {
+    font-size: 12.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  /* 5. Direct SMS Call CTA */
+  .cta-section {
+    padding: 22px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cta-heading {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 6px 0;
+  }
+  .cta-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 12px 0;
+    word-break: keep-all;
+  }
+  .sms-preview {
+    background: #F4F8FC;
+    border: 1px dashed #B2CEE5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--un-navy);
+    margin-bottom: 14px;
+    word-break: keep-all;
+  }
+  .btn-primary {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 10px;
+    background: var(--un-blue);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(0, 114, 188, 0.28);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover { background: var(--un-blue-dark); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn-secondary:hover { background: #F4F8FC; color: var(--un-navy); }
+  .copy-feedback {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--verified);
+    min-height: 18px;
+    margin-top: 6px;
+  }
+
+  /* 6. Authentic MRZ Footer */
+  .mrz-footer {
+    margin-top: auto;
+    background: #F1F7FC;
+    padding: 14px 20px 20px;
+    text-align: center;
+  }
+  .mrz-code {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(8.2px, 2.35vw, 10.5px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--un-navy);
+    line-height: 1.65;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .legal {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  @keyframes stampIn {
+    from { opacity: 0; transform: scale(1.35); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .verify-icon, .seg-fill { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <svg class="emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="20" stroke="#D8EEFF" stroke-width="1.6"/>
+          <circle cx="32" cy="32" r="13" stroke="#D8EEFF" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="6" stroke="#D8EEFF" stroke-width="1.2"/>
+          <line x1="12" y1="32" x2="52" y2="32" stroke="#D8EEFF" stroke-width="1.2"/>
+          <line x1="32" y1="12" x2="32" y2="52" stroke="#D8EEFF" stroke-width="1.2"/>
+          <line x1="18" y1="18" x2="46" y2="46" stroke="#D8EEFF" stroke-width="1"/>
+          <line x1="46" y1="18" x2="18" y2="46" stroke="#D8EEFF" stroke-width="1"/>
+          <path d="M14 48C7 40 6 24 14 14" stroke="#CBE7FA" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M50 48C57 40 58 24 50 14" stroke="#CBE7FA" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="org-ko">국제건달협회 · 건달(乾達)</div>
+          <div class="org-en">INTERNATIONAL GUNDAL ASSOCIATION</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="verify-strip" aria-label="진위확인 결과">
+      <div class="verify-left">
+        <div class="verify-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <div class="verify-title">진위확인 완료 · 정식 등록 자격</div>
+          <div class="verify-sub" id="checkedAt">조회 일시 확인 중…</div>
+        </div>
+      </div>
+      <div class="verify-no">2027-0101-30</div>
+    </section>
+
+    <section class="section" aria-label="자격 보유자 정보">
+      <div class="holder-hero">
+        <div class="portrait-frame">
+          <img src="portrait.jpg" alt="김광태 건달기술사 초상" />
+        </div>
+        <div class="holder-meta">
+          <div class="cert-class">건달기술사 (특급)</div>
+          <h1 class="holder-name">김 광 태</h1>
+          <div class="holder-en">KIM KWANG TAE</div>
+          <div class="cert-badge-row">
+            <span class="status-chip">정상 유효</span>
+            <span class="status-chip">30Y VERIFIED</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="spec-table">
+        <tbody>
+          <tr><th>자격종목</th><td>건달기술사 (특급)</td></tr>
+          <tr><th>소&nbsp;&nbsp;&nbsp;&nbsp;속</th><td>수협은행 (무노동풍류지원부)</td></tr>
+          <tr><th>유효기간</th><td>2027. 01. 01. ~ 철들 때까지 (사실상 평생)</td></tr>
+          <tr><th>허용사항</th><td>늦잠 · 낮잠 · 평일 골프 · 자유여행</td></tr>
+        </tbody>
+      </table>
+
+      <div class="declaration">
+        밥 대신 술향기, 일 대신 풍류로 30년을 버텨냈고,<br />
+        협회 발전을 위한 지속적인 사건·사고의 공로를 인정하여<br />
+        <strong>건달기술사 자격을 부여합니다.</strong>
+      </div>
+
+      <div class="issuer-row">
+        <div class="issuer-text">국제건달협회 협회장<span class="issuer-name">양 영 선</span></div>
+        <svg class="seal-svg" viewBox="0 0 80 80" aria-label="국제건달협회 인정 인장">
+          <circle cx="40" cy="40" r="35" fill="none" stroke="#C82834" stroke-width="3.2"/>
+          <circle cx="40" cy="40" r="28" fill="none" stroke="#C82834" stroke-width="1.2"/>
+          <text x="40" y="37" text-anchor="middle" fill="#C82834" font-family="Noto Serif KR, serif" font-size="16" font-weight="900">인정</text>
+          <text x="40" y="53" text-anchor="middle" fill="#C82834" font-family="Noto Sans KR, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.8">VERIFIED</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="rpg-section" aria-label="캐릭터 능력치 및 보유 패시브">
+      <div class="rpg-head">
+        <div>
+          <div class="rpg-head-title">캐릭터 능력치 &amp; 보유 패시브</div>
+          <div class="rpg-head-sub">LV. 30 MAX · LEGENDARY CLASS</div>
+        </div>
+        <div class="grade-badge">
+          <div class="grade-label">GRADE</div>
+          <div class="grade-val">SSS</div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <h2 class="passive-title">보유 패시브 (SKILLS)</h2>
+      <div class="passive-list">
+        <div class="passive-item">
+          <span class="passive-tag">눈치 면역</span>
+          <span class="passive-desc">결재·보고·출근 스트레스 피해량 100% 무효화</span>
+        </div>
+        <div class="passive-item">
+          <span class="passive-tag">퇴직금 버프</span>
+          <span class="passive-desc">1차 자동 결제 시 형님들 호감도 +999 상승</span>
+        </div>
+        <div class="passive-item">
+          <span class="passive-tag">자유여행 버프</span>
+          <span class="passive-desc">여행 출발 시 피로도 초기화 · 골프 비거리 +15%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-label="협회장 직통 호출">
+      <h2 class="cta-heading">협회장 직통 한잔 호출</h2>
+      <p class="cta-note">자격이 확인되었습니다. 아래 버튼을 누르면 협회장에게 보낼 한잔 호출 문자가 자동으로 작성됩니다.</p>
+      <div class="sms-preview">“협회장님, 건달기술사 김광태입니다. 오늘 소주 한잔하시죠!”</div>
+      <button type="button" class="btn-primary" id="smsCallBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        협회장에게 한잔 호출 문자 보내기
+      </button>
+      <button type="button" class="btn-secondary" id="copyMsgBtn">호출 문구만 복사하기</button>
+      <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="mrz-footer">
+      <div class="mrz-code">IDKOR2027010130&lt;&lt;&lt;&lt;&lt;SUHYUP&lt;30YEARS&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+      <div class="mrz-code">KIM&lt;&lt;KWANG&lt;TAE&lt;&lt;&lt;&lt;&lt;&lt;GUNDAL&lt;MASTER&lt;PRO&lt;&lt;&lt;&lt;</div>
+      <div class="legal">본 진위확인서는 김광태 님 본인에게만 유효하며 타인에게 양도할 수 없습니다.</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Live verification timestamp
+      var now = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      document.getElementById('checkedAt').textContent =
+        '조회 일시 ' + now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) +
+        ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ' · 실시간 확인됨';
+
+      // Render 4 RPG segmented gauge bars
+      var stats = [
+        { ko: '의리', en: 'LOYALTY', val: 99, label: 'MAX', color: '#C4932B' },
+        { ko: '주량', en: 'ALCOHOL', val: 95, label: '95', color: '#0072BC' },
+        { ko: '체력', en: 'STAMINA', val: 88, label: '88', color: '#0B7A4B' },
+        { ko: '골프력', en: 'GOLF', val: 64, label: '64↑', color: '#58728C' }
+      ];
+      var grid = document.getElementById('statsGrid');
+      stats.forEach(function (st) {
+        var box = document.createElement('div');
+        box.className = 'stat-box';
+        var filled = st.val / 10;
+        var segs = '';
+        for (var i = 0; i < 10; i++) {
+          var w = i + 1 <= filled ? 100 : (i < filled ? Math.round((filled - i) * 100) : 0);
+          segs += '<div class="seg">' +
+            (w > 0 ? '<div class="seg-fill" style="width:' + w + '%;background:' + st.color + '"></div>' : '') +
+            '</div>';
+        }
+        box.innerHTML =
+          '<div class="stat-top">' +
+            '<div><span class="stat-name">' + st.ko + '</span><span class="stat-en">' + st.en + '</span></div>' +
+            '<span class="stat-val" style="color:' + st.color + '">' + st.label + '</span>' +
+          '</div>' +
+          '<div class="seg-bar">' + segs + '</div>';
+        grid.appendChild(box);
+      });
+
+      // Anti-scraper assembled SMS link
+      var _k = 90;
+      var _d = [106, 107, 106, 105, 109, 106, 108, 106, 111, 104, 99];
+      var smsBody = '협회장님, 건달기술사 김광태입니다. 오늘 소주 한잔하시죠!';
+
+      document.getElementById('smsCallBtn').addEventListener('click', function () {
+        var num = _d.map(function (c) { return String.fromCharCode(c ^ _k); }).join('');
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        var sep = isIOS ? '&' : '?';
+        window.location.href = 'sms:' + num + sep + 'body=' + encodeURIComponent(smsBody);
+      });
+
+      document.getElementById('copyMsgBtn').addEventListener('click', function () {
+        var fb = document.getElementById('copyFeedback');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(smsBody).then(function () {
+            fb.textContent = '호출 문구가 복사되었습니다.';
+          }).catch(function () {
+            fb.textContent = '복사가 차단되었습니다. 위 문구를 직접 선택해 주세요.';
+          });
+        } else {
+          fb.textContent = '위 문구를 길게 눌러 복사해 주세요.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
