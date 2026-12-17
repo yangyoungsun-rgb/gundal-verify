@@ -617,7 +617,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-bottom: 16px;
   }
   .stat-box { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 11px; }
   .stat-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
@@ -628,18 +627,6 @@
   .seg { border-radius: 2px; background: #E4EDF5; overflow: hidden; }
   .seg-fill { height: 100%; border-radius: 2px; transform-origin: left; animation: barGrow 0.7s ease-out both; }
 
-  .passive-title { font-size: 12px; font-weight: 800; color: var(--un-navy); margin: 0 0 8px 0; }
-  .passive-list { display: flex; flex-direction: column; gap: 8px; }
-  .passive-item {
-    background: #fff; border: 1px solid var(--rule); border-radius: 8px;
-    padding: 10px 12px; display: flex; align-items: baseline; gap: 10px;
-  }
-  .passive-tag {
-    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--un-navy);
-    background: var(--gold-soft); border: 1px solid #E3C47A;
-    padding: 2px 8px; border-radius: 5px; white-space: nowrap;
-  }
-  .passive-desc { font-size: 12.5px; color: var(--ink); word-break: keep-all; }
 
   /* Top Direct SMS Call Button */
   .btn-primary {
@@ -907,10 +894,10 @@
       </div>
     </section>
 
-    <section class="rpg-section" aria-label="캐릭터 능력치 및 보유 패시브">
+    <section class="rpg-section" aria-label="캐릭터 능력치">
       <div class="rpg-head">
         <div>
-          <div class="rpg-head-title">캐릭터 능력치 &amp; 보유 패시브</div>
+          <div class="rpg-head-title">캐릭터 능력치</div>
           <div class="rpg-head-sub">LV. 30 MAX · LEGENDARY CLASS</div>
         </div>
         <div class="grade-badge">
@@ -921,25 +908,6 @@
 
       <div class="stats-grid" id="statsGrid"></div>
 
-      <h2 class="passive-title">보유 패시브 (SKILLS)</h2>
-      <div class="passive-list">
-        <div class="passive-item">
-          <span class="passive-tag">눈치 면역</span>
-          <span class="passive-desc">결재·보고·출근 스트레스 피해량 100% 무효화</span>
-        </div>
-        <div class="passive-item">
-          <span class="passive-tag">퇴직금 버프</span>
-          <span class="passive-desc">1차 자동 결제 시 형님들 호감도 +999 상승</span>
-        </div>
-        <div class="passive-item">
-          <span class="passive-tag">대표님 법인카드</span>
-          <span class="passive-desc">2차·3차 결제 시 한도 무제한 · 자동 경비 처리 발동</span>
-        </div>
-        <div class="passive-item">
-          <span class="passive-tag">자유여행 버프</span>
-          <span class="passive-desc">여행 출발 시 피로도 초기화 · 골프 비거리 +15%</span>
-        </div>
-      </div>
     </section>
 
     <footer class="mrz-footer">
