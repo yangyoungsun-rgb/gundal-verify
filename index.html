@@ -206,8 +206,19 @@
   .id-card.flipped .id-rotator {
     transform: rotateY(180deg);
   }
-  .id-card:not(.flipping):not(.flipped) .id-face.back {
+  /* iOS WebKit: backface-visibility fails with mix-blend-mode children, so swap faces explicitly at mid-flip */
+  .id-face.front,
+  .id-face.back {
+    transition: visibility 0s linear 0.3s;
+  }
+  .id-face.back,
+  .id-card.flipped .id-face.front {
     visibility: hidden;
+    pointer-events: none;
+  }
+  .id-card.flipped .id-face.back {
+    visibility: visible;
+    pointer-events: auto;
   }
   .id-face {
     position: absolute;
@@ -223,6 +234,8 @@
 
   /* Front: Apple Wallet deep metallic UN Navy-Blue */
   .id-face.front {
+    -webkit-transform: translateZ(1px);
+    transform: translateZ(1px);
     background: linear-gradient(142deg, #0D2F54 0%, #0063A6 52%, #08203B 100%);
     color: #fff;
     padding: clamp(11px, 3vw, 15px) clamp(12px, 3.6vw, 17px) clamp(9px, 2.6vw, 12px);
@@ -230,7 +243,8 @@
   }
   /* Back: Official UN Diplomatic Privileges */
   .id-face.back {
-    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg) translateZ(1px);
+    transform: rotateY(180deg) translateZ(1px);
     background: linear-gradient(155deg, #0B2542 0%, #123B66 55%, #091E36 100%);
     color: #EAF4FC;
     padding: clamp(9px, 2.6vw, 12px) clamp(11px, 3.2vw, 15px) clamp(8px, 2.2vw, 10px);
